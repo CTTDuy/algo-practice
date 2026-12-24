@@ -1,8 +1,10 @@
 # algo-practice
 
-Practicing algorithms from scratch — every solution ships with its own test suite.
+My LeetCode practice, one folder per problem. Each folder has:
 
-Solutions in Python and TypeScript. Each problem folder contains the solution, a runnable test suite, and a `NOTES.md` with the pattern used and the traps I fell into.
+- `solution.py`: the solution in Python, with its own tests. Run the file to check it.
+- `solution.ts`: the same problem solved in TypeScript. No tests in this one.
+- `NOTES.md`: the pattern used and the traps to watch for.
 
 ## Problems
 
@@ -23,9 +25,10 @@ Solutions in Python and TypeScript. Each problem folder contains the solution, a
 ## Running the tests
 
 ```bash
-python3 <problem-folder>/solution.py     # each file self-tests and prints PASS/FAIL
-node <problem-folder>/solution.js        # where a JS version exists
+python3 0001-two-sum/solution.py
 ```
+
+It ends with a line like `3/3 passed`. Python 3 is all you need, nothing to install. For another problem, change the folder name.
 
 **Looking something up?** Start from [PATTERNS.md](PATTERNS.md) — the reverse index (technique -> problems).
 
