@@ -1,5 +1,7 @@
 # algo-practice
 
+[![Tests](https://github.com/CTTDuy/algo-practice/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/CTTDuy/algo-practice/actions/workflows/tests.yml?query=branch%3Amain)
+
 My LeetCode practice, one folder per problem. Each folder has:
 
 - `solution.py`: the solution in Python, with its own tests. Run the file to check it.

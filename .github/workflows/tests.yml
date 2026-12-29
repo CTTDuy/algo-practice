@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python3 .github/check_solutions.py
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/tsc" --no-save typescript@5.9.3
+      # One file at a time: each solution is standalone and may reuse a name.
+      - name: Type check every solution.ts
+        run: |
+          bad=0
+          for f in */solution.ts; do
+            echo "$f"
+            "$RUNNER_TEMP/tsc/node_modules/.bin/tsc" --noEmit --strict --target es2022 .github/leetcode.d.ts "$f" || bad=1
+          done
+          exit $bad
